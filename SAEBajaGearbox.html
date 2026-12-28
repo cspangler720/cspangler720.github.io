@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE Baja Gearbox Capstone | Carter Spangler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="box">
+    <a href="index.html">Back to all projects</a>
+    
+    <h2>SAE Baja Gearbox Capstone</h2>
+    
+    <p>As part of a four-person senior design team, I helped develop a new reduction gearbox for Raider Racing's Baja SAE vehicle. The existing gearbox was expensive to reproduce and difficult to service. Our goal was to develop a manufacturable, maintainable design with a slightly higher reduction ratio while fitting with the team's existing powertrain. My work focused on geartrain design exploration, bearings, seals and lubrication, structural simulation. I also brought my prior knowledge of manufacturing to the design and consulted with my peers to enhace our design. We have completed its engineering analysis and will build the design and physically test it in the Spring of 2027.</p>
+    
+    <!-- Figure 27: Final gearbox CAD design with brake assembly -->
+    <!-- <img src="images/GearboxFinalDesign.jpg" alt="CAD model of proposed gearbox and brake assembly"> -->
+
+    <h2>Requirements and Concept Development</h2>
+    
+    <p>The project began with because myself and the Raider Racing president observed that the next step for the team to be more competitive was a replacement gearbox. I did some AGMA calculations and realized a gearbox would be a great capstone project due to the techincal depth. We estimnated replacing the existing gearbox would cost approximately $7,000. Raider Racing is very limited on funding, the School of Engineering generously provided to $1,200 to the capstone project. The new gearbox also needed to fit with the existing CVT shaft and rear CV's. There were also opportunities to improve the serviciability of the gearbox. The team generated concepts and scoring them against numerical criteria, including cost, manufacturing complexity, serviceability, durability, ratio, and packaging.</p>
+
+    <p>The selected approach uses a two-stage, parallel-shaft spur geartrain and a machined aluminum housing. During detailed design, we simplified features the design even further to make is performant and cost effective. The client wanted an approximately 6.5:1 reduction, the proposed design provides a 6.43:1 reduction, and the prior design provides a 6.27:1 reduction.</p>
+    
+    <!-- Figure 28: Gearbox integration into drivetrain -->
+    <!-- <img src="images/GearboxDrivetrainIntegration.jpg" alt="CAD view of gearbox integrated with vehicle drivetrain"> -->
+
+    <h2>Geartrain Search and Strength Analysis</h2>
+
+    <p>One of my main contributions was developing a Python program to evaluate millions of potential geartrain configurations. I did this because after our many itterations and inability to find gears which worked, I believed it was because the desing space was overconstrained. I automated checks for reduction ratio, shaft spacing, packaging, manufacturability, hunting tooth ratios, and AGMA bending and contact strength. This made it possible to identify which constraints were eliminating otherwise promising configurations.</p>
+    
+    <p>Under an initial conservative assumption that the full engine torque at the maximum CVT reduction persisted throughout the operating life. The script motivated the team to utilize a more realistc loading on a duty cycle, with distinct operating states. I also requrested that we consider stress due to ice-clunk and braking. The more realistic load cases yielded a design meeting all requirements. The final design uses 13/30 and 14/39 tooth pairs with 8-diametral-pitch American Standard Stub Tooth spur teeth. Gear bending and pitting were evaluated using the AGMA methods and cumulative fatigue damage using the Miner's method. The inital sizing was done using the equivalent torque for bending and equivalent torque for pitting (ISO 6336 has more information on what this is).</p>
+
+    <!-- Figure 32: Geartrain pitch-circle layout -->
+    <!-- <img src="images/GearboxGeartrainLayout.jpg" alt="Two-stage geartrain layout and shaft center distances"> -->
+    <!-- Figure 33: Transparent case CAD view -->
+    <!-- <img src="images/GearboxTransparentCAD.jpg" alt="Transparent gearbox housing showing gears and shafts"> -->
+
+    <h2>Bearings, Seals, and Lubrication</h2>
+
+    <p>I worked on the selection and specification of the gearbox's bearings, shaft seals, and lubrication-related features. The bearing choices had to support the calculated shaft reactions and required service life without adding unnecessary size or cost. We evaluated standard deep-groove ball bearings for the three shafts and considered locating and floating arrangements to accommodate differential thermal expansion between the steel shafts and aluminum housing.</p>
+
+    <p>For sealing, I considered the case joint, rotating shaft exits, drain and fill provisions, and the required expansion chamber. The design uses a liquid gasket at the case split and double-lip shaft seals intended to retain lubricant while excluding dirt and water. These choices also reflect maintenance tradeoffs: a sealed case must withstand off-road contamination, but it must still be practical for the team to open and reassemble.</p>
+
+    <h2>FEA Simulations</h2>
+
+    <p>I used ANSYS Mechanical to compare three itterations of the proposed case and the predecessor case through modal and static structural analyses, and evaluated transient braking loads on the proposed design. The modal work compared housing natural frequencies with gear-mesh excitation frequencies. The structural analyses examined load paths and stress concentrations, particularly near bearing supports, and the static stressed were used for the fatigue evaluation and recommendations for physical testing.</p>
+
+    <p>For the proposed housing, the report documents a calculated static safety factor of approximately 1.74 under its governing gear-load case and approximately 1.52 under the modeled transient braking case, both above the adopted minimum of 1.5. The ribbed housing's first calculated natural frequency was approximately 1,804 Hz. These values are model-based and depend on the assumed connections, loads, and material properties; they do not substitute for validation on a manufactured gearbox.</p>
+    
+    <!-- Figure 86: Ribbed housing modal analysis -->
+    <!-- <img src="images/GearboxModalAnalysis.jpg" alt="ANSYS modal analysis of ribbed gearbox housing"> -->
+    <!-- Figure 60: Static stress concentration near bearing support -->
+    <!-- <img src="images/GearboxStaticStress.jpg" alt="ANSYS static stress concentration near gearbox bearing support"> -->
+    <!-- Figure 98: Transient braking stress cross-section -->
+    <!-- <img src="images/GearboxTransientStress.jpg" alt="ANSYS transient braking stress in gearbox housing cross-section"> -->
+
+    <p>Our failure mode and effects analysis and sustainability review also raised the possibility that a gearbox housing used as drivetrain guarding could be touched while hot. I paired a preliminary SolidWorks surface-temperature simulation with a simplified analytical model and helped communicate thermal considerations to Raider Racing. Detailed temperature management was ultimately treated as outside our design team's scope, with further thermal evaluation recommended to the vehicle team.</p>
+
+    <h2>Next Steps</h2>
+
+    <p>I made the preliminary drawings for parts. Later the SME's for the manufactured parts made the final drawings. In January 2027, we will work with manufacturers to ensure the part can be made. Lastly, we will do integration and performance testing.</p>
+
+    <p>The $1,200 value is a funding target, not a verified build cost. Raider Racing will cover budget overruns provided we can justify them to the current club president. However, as myself and the former club president are on the capstone we have a stake in keeping the cost low. To keep the cost low, we will work with client sponsors to have the gearbox manufactured</p>
+
+    <p>This project has been a useful exercise in making engineering decisions under conflicting constraints. It also exposed me to more in-depth engineering than I previously had seen in industry. It makes me hopeful that I can find techincally demanding work like this.</p>
+  </div>
+</body>
+</html>
