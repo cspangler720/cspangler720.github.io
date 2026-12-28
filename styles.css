@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  line-height: 1.5;
+  color: #000000;
+  background: #FFFBF1;
+}
+
+h1, h2, a {
+  color: #752F8A; /* Mount Union Purple */
+}
+
+header {
+  background: #752f8a; /* Mount Union Purple */
+  color: #FFFFFF;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  color: #FFFFFF;
+}
+
+/* This is to keep the links on the purple background not purple */
+.white-link {
+  color: #FFFFFF;
+}
+.white-link:visited {
+  color: #FFFFFF;
+}
+.white-link:hover {
+  color: #FFFFFF;
+}
+.white-link:active {
+  color: #FFFFFF;
+}
+.white-link:focus {
+  color: #FFFFFF;
+}
+
+/* The purple box around each page */
+.box {
+  max-width: 900px;
+  margin: 20px auto; /* Should handle auto-cetnering */
+  padding: 20px;
+  border: 3px solid #752f8a; /* Mount Union Purple */
+}
+
+img {
+  max-width: 100%; 
+  max-height: 450px;
+}
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.project {
+  width: 200px;
+  text-align: center;
+}
+
+.no-image {
+  line-height: 150px;
+  background: #FFFBF1;
+}
+
+/* should show the picture at the size where its not grainy */
+.project img, .no-image {
+  width: 200px;
+  height: 150px;
+  object-fit: contain; 
+}
